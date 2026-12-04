@@ -220,8 +220,8 @@ class OptionsContentTest {
         onNodeWithText("Apply").performClick()
 
         assertEquals(0, result.dismissed)
-        assertEquals(ThemeMode.SYSTEM.name, result.saved?.theme)
-        assertEquals(ThemeMode.SYSTEM.name, SettingsManager().loadSettings().theme)
+        assertEquals(AppSettings().theme, result.saved?.theme)
+        assertEquals(AppSettings().theme, SettingsManager().loadSettings().theme)
     }
 
     @Test
@@ -229,8 +229,8 @@ class OptionsContentTest {
         onNodeWithText("OK", substring = true).performClick()
 
         assertEquals(1, result.dismissed)
-        assertEquals(ThemeMode.SYSTEM.name, result.saved?.theme)
-        assertEquals(ThemeMode.SYSTEM.name, SettingsManager().loadSettings().theme)
+        assertEquals(AppSettings().theme, result.saved?.theme)
+        assertEquals(AppSettings().theme, SettingsManager().loadSettings().theme)
     }
 
     @Test

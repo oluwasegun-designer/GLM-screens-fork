@@ -434,7 +434,7 @@ class SetupWizardContentTest {
         ThemeMode.MIDNIGHT -> "Midnight Theme"
         ThemeMode.FOREST -> "Forest Theme"
         ThemeMode.MOCHA -> "Mocha Theme"
-        ThemeMode.STUDIO -> "Studio Theme"
+        ThemeMode.GLM -> "GLM Theme"
         ThemeMode.SLATE -> "Slate Theme"
         ThemeMode.SAND -> "Sand Theme"
         ThemeMode.PLUM -> "Plum Theme"

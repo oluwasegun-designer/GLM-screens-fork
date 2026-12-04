@@ -552,40 +552,43 @@ internal val DarkSemanticColors = SemanticColors(
     dropIndicator = Color(0xFF7FB4F0),
 )
 
-// Studio dark theme — amber accent, deep navy panels
-private val StudioColorScheme = darkColorScheme(
-    primary = Color(0xFFC4972A),
-    onPrimary = Color(0xFF141820),
-    primaryContainer = Color(0xFF2A1E08),
-    onPrimaryContainer = Color(0xFFE8D49A),
-    secondary = Color(0xFF5ABCA8),
-    onSecondary = Color(0xFF003D36),
-    secondaryContainer = Color(0xFF004D40),
-    onSecondaryContainer = Color(0xFF9ADFD4),
-    tertiary = Color(0xFF4A6FCC),
-    onTertiary = Color(0xFF001A45),
-    tertiaryContainer = Color(0xFF002080),
-    onTertiaryContainer = Color(0xFFD6E3FF),
-    error = Color(0xFFF44336),
+// GLM theme — Gospel Labour Ministry's GLM Screens look: near-black panels, violet accent, blue "next"
+// and gold highlights. The values are GLM Screens' own CSS variables (--bg, --p1…--p3, --line, --ink,
+// --mut, --dim, --vio, --next, --gold, --ok), with the container ramp stepped per the note above.
+private val GlmColorScheme = darkColorScheme(
+    primary = Color(0xFF7B5CFF),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF2A2150),
+    onPrimaryContainer = Color(0xFFDCD3FF),
+    secondary = Color(0xFF3FA7FF),
+    onSecondary = Color(0xFF00213D),
+    secondaryContainer = Color(0xFF0F3554),
+    onSecondaryContainer = Color(0xFFCDE6FF),
+    tertiary = Color(0xFFFFD36B),
+    onTertiary = Color(0xFF3A2A00),
+    tertiaryContainer = Color(0xFF4A3A10),
+    onTertiaryContainer = Color(0xFFFFEFC4),
+    error = Color(0xFFFF4D5E),
     onError = Color.White,
-    errorContainer = Color(0xFFD32F2F),
+    errorContainer = Color(0xFFB3132B),
     onErrorContainer = Color.White,
-    background = Color(0xFF111520),
-    onBackground = Color(0xFFE8E4D8),
-    surface = Color(0xFF141820),
-    onSurface = Color(0xFFE8E4D8),
-    surfaceVariant = Color(0xFF182030),
-    onSurfaceVariant = Color(0xFFBFBCB0),
-    surfaceContainer = Color(0xFF272A32),
-    surfaceContainerHigh = Color(0xFF30333A),
-    outline = Color(0xFF555868),
-    outlineVariant = Color(0xFF252830),
-    inverseSurface = Color(0xFF66BB6A),
+    background = Color(0xFF141416),
+    onBackground = Color(0xFFECECF0),
+    surface = Color(0xFF1C1C1F),
+    onSurface = Color(0xFFECECF0),
+    surfaceVariant = Color(0xFF242428),
+    onSurfaceVariant = Color(0xFF9B9BA6),
+    surfaceContainer = Color(0xFF2E2E33),
+    surfaceContainerHigh = Color(0xFF3A3A40),
+    surfaceContainerHighest = Color(0xFF44444B),
+    outline = Color(0xFF6B6B75),
+    outlineVariant = Color(0xFF4A4A52),
+    inverseSurface = Color(0xFF33D17A),
     inverseOnSurface = Color.Black,
 )
 
-// Studio theme -- the roles Material has no name for (see [SemanticColors]).
-internal val StudioSemanticColors = SemanticColors(
+// GLM theme -- the roles Material has no name for (see [SemanticColors]): the Dark set, with its own faint tone.
+internal val GlmSemanticColors = SemanticColors(
     success = Color(0xFF6FD69A),
     onSuccess = Color(0xFF06371C),
     successContainer = Color(0xFF1E4630),
@@ -598,7 +601,7 @@ internal val StudioSemanticColors = SemanticColors(
     favorite = Color(0xFFF0C04A),
     live = Color(0xFFFF6B6B),
     onLive = Color(0xFF2A0A0A),
-    onSurfaceFaint = Color(0xFF8A877C),
+    onSurfaceFaint = Color(0xFF858590),
     marker = Color(0xFFD8AC45),
     hebrew = Color(0xFFE8A33D),
     greek = Color(0xFF8FB3F5),
@@ -1107,7 +1110,7 @@ internal val PlumSemanticColors = SemanticColors(
 fun ThemeMode.isLightTheme(): Boolean? = when (this) {
     ThemeMode.SYSTEM, ThemeMode.CUSTOM -> null
     ThemeMode.LIGHT, ThemeMode.WARM, ThemeMode.OCEAN, ThemeMode.ROSE, ThemeMode.SLATE, ThemeMode.SAND -> true
-    ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.STUDIO, ThemeMode.PLUM -> false
+    ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.GLM, ThemeMode.PLUM -> false
 }
 
 /**
@@ -1132,7 +1135,7 @@ fun colorSchemeFor(
     ThemeMode.MIDNIGHT -> MidnightColorScheme
     ThemeMode.FOREST -> ForestColorScheme
     ThemeMode.MOCHA -> MochaColorScheme
-    ThemeMode.STUDIO -> StudioColorScheme
+    ThemeMode.GLM -> GlmColorScheme
     ThemeMode.SLATE -> SlateColorScheme
     ThemeMode.SAND -> SandColorScheme
     ThemeMode.PLUM -> PlumColorScheme
@@ -1152,7 +1155,7 @@ fun semanticColorsFor(themeMode: ThemeMode, scheme: ColorScheme): SemanticColors
     ThemeMode.SLATE -> SlateSemanticColors
     ThemeMode.SAND -> SandSemanticColors
     ThemeMode.DARK -> DarkSemanticColors
-    ThemeMode.STUDIO -> StudioSemanticColors
+    ThemeMode.GLM -> GlmSemanticColors
     ThemeMode.MIDNIGHT -> MidnightSemanticColors
     ThemeMode.FOREST -> ForestSemanticColors
     ThemeMode.MOCHA -> MochaSemanticColors

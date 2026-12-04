@@ -59,7 +59,7 @@ class ThemeRenderTest {
         ThemeMode.MIDNIGHT to "MidnightColorScheme",
         ThemeMode.FOREST to "ForestColorScheme",
         ThemeMode.MOCHA to "MochaColorScheme",
-        ThemeMode.STUDIO to "StudioColorScheme",
+        ThemeMode.GLM to "GlmColorScheme",
     )
 
     /** Renders [content] inside the app theme and hands back what it captured. */
@@ -156,7 +156,7 @@ class ThemeRenderTest {
         listOf(ThemeMode.LIGHT, ThemeMode.WARM, ThemeMode.OCEAN, ThemeMode.ROSE).forEach {
             assertTrue(luminance(it) > 0.5f, "$it is wired to a dark scheme")
         }
-        listOf(ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.STUDIO).forEach {
+        listOf(ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.GLM).forEach {
             assertTrue(luminance(it) < 0.5f, "$it is wired to a light scheme")
         }
     }

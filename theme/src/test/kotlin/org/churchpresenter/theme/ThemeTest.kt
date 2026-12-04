@@ -48,7 +48,7 @@ class ThemeTest {
         ThemeMode.MIDNIGHT to "MidnightColorScheme",
         ThemeMode.FOREST to "ForestColorScheme",
         ThemeMode.MOCHA to "MochaColorScheme",
-        ThemeMode.STUDIO to "StudioColorScheme",
+        ThemeMode.GLM to "GlmColorScheme",
         ThemeMode.PLUM to "PlumColorScheme",
     )
 

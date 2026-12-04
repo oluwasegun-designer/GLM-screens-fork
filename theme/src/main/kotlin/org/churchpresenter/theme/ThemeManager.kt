@@ -17,7 +17,8 @@ enum class ThemeMode {
     MIDNIGHT,
     FOREST,
     MOCHA,
-    STUDIO,
+    /** Gospel Labour Ministry's own look — GLM Screens' dark panels and violet accent. */
+    GLM,
     SLATE,
     SAND,
     PLUM,
@@ -58,12 +59,18 @@ fun rememberThemeManager(): ThemeManager {
  * nothing recognisable — a settings file from a newer version, or hand-edited.
  *
  * Matched against [ThemeMode.entries] rather than a hand-written `when`, so it cannot fall behind the
- * enum. It already had: the `when` this replaces listed nine of the ten modes and omitted
- * [ThemeMode.STUDIO], which is offered in the top bar, the theme switcher and the setup wizard — so
- * choosing Studio and restarting silently landed the user back on System, with no error anywhere.
+ * enum. It already had: the `when` this replaces listed nine of the ten modes and omitted the Studio
+ * theme, which was offered in the top bar, the theme switcher and the setup wizard — so choosing
+ * Studio and restarting silently landed the user back on System, with no error anywhere.
  *
  * The stored form is [ThemeMode.toString], i.e. the enum name; [saved] is upper-cased first because
- * older settings files hold lower-case values.
+ * older settings files hold lower-case values. `STUDIO`, the theme [ThemeMode.GLM] replaced, opens as GLM.
  */
-fun themeFromSettings(saved: String): ThemeMode =
-    ThemeMode.entries.find { it.name == saved.uppercase() } ?: ThemeMode.SYSTEM
+fun themeFromSettings(saved: String): ThemeMode {
+    val name = saved.uppercase()
+    if (name == REPLACED_STUDIO_THEME) return ThemeMode.GLM
+    return ThemeMode.entries.find { it.name == name } ?: ThemeMode.SYSTEM
+}
+
+/** The saved name of the Studio theme, which [ThemeMode.GLM] took the place of. */
+private const val REPLACED_STUDIO_THEME = "STUDIO"

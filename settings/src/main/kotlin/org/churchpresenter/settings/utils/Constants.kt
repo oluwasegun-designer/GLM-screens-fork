@@ -68,6 +68,9 @@ object Constants {
 
     const val SYSTEM = "SYSTEM"
 
+    /** The theme a new install opens in: GLM, Gospel Labour Ministry's own look. */
+    const val DEFAULT_THEME = "GLM"
+
     const val OTHER = "Other"
 
     const val CONTAINS = "Contains"

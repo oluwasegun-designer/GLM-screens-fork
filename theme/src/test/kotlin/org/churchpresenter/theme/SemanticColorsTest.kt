@@ -20,7 +20,7 @@ class SemanticColorsTest {
         ThemeMode.LIGHT, ThemeMode.WARM, ThemeMode.OCEAN, ThemeMode.ROSE, ThemeMode.SLATE, ThemeMode.SAND,
     )
     private val darkModes = listOf(
-        ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.STUDIO, ThemeMode.PLUM,
+        ThemeMode.DARK, ThemeMode.MIDNIGHT, ThemeMode.FOREST, ThemeMode.MOCHA, ThemeMode.GLM, ThemeMode.PLUM,
     )
 
     /** The roles design tones to each theme's own surfaces; every other role is shared by its half. */

@@ -5,6 +5,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.custom_theme
 import org.churchpresenter.strings.generated.resources.dark_theme
 import org.churchpresenter.strings.generated.resources.forest_theme
+import org.churchpresenter.strings.generated.resources.glm_theme
 import org.churchpresenter.strings.generated.resources.light_theme
 import org.churchpresenter.strings.generated.resources.midnight_theme
 import org.churchpresenter.strings.generated.resources.mocha_theme
@@ -13,7 +14,6 @@ import org.churchpresenter.strings.generated.resources.plum_theme
 import org.churchpresenter.strings.generated.resources.rose_theme
 import org.churchpresenter.strings.generated.resources.sand_theme
 import org.churchpresenter.strings.generated.resources.slate_theme
-import org.churchpresenter.strings.generated.resources.studio_theme
 import org.churchpresenter.strings.generated.resources.system_theme
 import org.churchpresenter.strings.generated.resources.warm_theme
 import org.churchpresenter.theme.ThemeMode
@@ -43,7 +43,7 @@ fun themeDisplayName(mode: ThemeMode): String = stringResource(
         ThemeMode.MIDNIGHT -> Res.string.midnight_theme
         ThemeMode.FOREST -> Res.string.forest_theme
         ThemeMode.MOCHA -> Res.string.mocha_theme
-        ThemeMode.STUDIO -> Res.string.studio_theme
+        ThemeMode.GLM -> Res.string.glm_theme
         ThemeMode.SLATE -> Res.string.slate_theme
         ThemeMode.SAND -> Res.string.sand_theme
         ThemeMode.PLUM -> Res.string.plum_theme

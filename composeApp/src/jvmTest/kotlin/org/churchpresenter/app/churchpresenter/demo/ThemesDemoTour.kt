@@ -167,7 +167,7 @@ private val DARK_THEMES = listOf(
     ThemeStop(ThemeMode.MIDNIGHT, "midnight", "Midnight", "Deep navy blue"),
     ThemeStop(ThemeMode.FOREST, "forest", "Forest", "Green-tinted surfaces"),
     ThemeStop(ThemeMode.MOCHA, "mocha", "Mocha", "A soft lilac accent"),
-    ThemeStop(ThemeMode.STUDIO, "studio", "Studio", "Navy panels, amber accent"),
+    ThemeStop(ThemeMode.GLM, "glm", "GLM", "GLM Screens' dark panels, violet accent"),
     ThemeStop(ThemeMode.PLUM, "plum", "Plum", "Aubergine, warm pink accent"),
 )
 

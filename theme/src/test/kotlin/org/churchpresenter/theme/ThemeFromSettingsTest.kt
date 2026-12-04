@@ -7,7 +7,8 @@ import kotlin.test.assertEquals
  * Turning the saved theme string back into a [ThemeMode] at startup.
  *
  * This replaced a hand-written `when` in `main.kt` that listed **nine of the ten** modes. The one it
- * omitted was [ThemeMode.STUDIO] — which is offered in the top bar, the theme switcher *and* the
+ * omitted was the Studio theme (now replaced by [ThemeMode.GLM]) — which is offered in the top bar,
+ * the theme switcher *and* the
  * setup wizard, and has its own colour scheme — so picking Studio and restarting silently dropped the
  * user back on System. Nothing threw and nothing was logged; the theme just quietly reverted.
  *
@@ -29,9 +30,10 @@ class ThemeFromSettingsTest {
     }
 
     @Test
-    fun `the studio theme is restored rather than falling back to system`() {
-        // The regression this fixes: STUDIO was missing from the parser and fell through to SYSTEM.
-        assertEquals(ThemeMode.STUDIO, themeFromSettings("STUDIO"))
+    fun `a saved studio theme opens as GLM rather than falling back to system`() {
+        // GLM took Studio's place among the dark themes, so a settings file that chose Studio keeps a dark theme.
+        assertEquals(ThemeMode.GLM, themeFromSettings("STUDIO"))
+        assertEquals(ThemeMode.GLM, themeFromSettings("GLM"))
     }
 
     @Test
@@ -45,7 +47,7 @@ class ThemeFromSettingsTest {
     fun `an older lower-case settings value is still understood`() {
         assertEquals(ThemeMode.DARK, themeFromSettings("dark"))
         assertEquals(ThemeMode.MIDNIGHT, themeFromSettings("Midnight"))
-        assertEquals(ThemeMode.STUDIO, themeFromSettings("studio"))
+        assertEquals(ThemeMode.GLM, themeFromSettings("studio"))
     }
 
     @Test

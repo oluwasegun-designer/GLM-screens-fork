@@ -111,7 +111,7 @@ data class AppSettings(
     val previewPanelCollapsed: Boolean = false,
     val maximizedLayout: WindowLayoutSettings = WindowLayoutSettings(),
     val windowedLayout: WindowLayoutSettings = WindowLayoutSettings(),
-    val theme: String = Constants.SYSTEM,
+    val theme: String = Constants.DEFAULT_THEME,
     /**
      * The accent the Custom theme is generated from, as `#RRGGBB`. Empty until one is picked, which
      * leaves the theme module's own default accent in place.
