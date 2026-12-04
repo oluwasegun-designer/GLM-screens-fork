@@ -17,8 +17,10 @@ enum class ThemeMode {
     MIDNIGHT,
     FOREST,
     MOCHA,
+
     /** Gospel Labour Ministry's own look — GLM Screens' dark panels and violet accent. */
     GLM,
+
     SLATE,
     SAND,
     PLUM,
